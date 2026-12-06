@@ -22,6 +22,10 @@ LINE = (
 
 def main() -> None:
     # The gate allows 1 to 200 characters; refuse to write anything longer.
+    # It also requires exactly one sentence on one line: no embedded
+    # newline, no leading/trailing blank space around the sentence.
+    if "\n" in LINE or LINE != LINE.strip():
+        raise SystemExit("entry line must be a single clean line")
     if not 1 <= len(LINE) <= 200:
         raise SystemExit(f"entry line is {len(LINE)} characters, must be 1-200")
     output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
